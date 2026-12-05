@@ -8,7 +8,7 @@ Upstream: https://github.com/cutefishos
 
 ## What this is
 
-A set of 22 PKGBUILDs for the Cutefish desktop components, plus a build
+A set of 23 PKGBUILDs for the Cutefish desktop components, plus a build
 script that builds and installs them in dependency order. Every package in
 this repository built and installed cleanly on the hardware above, and the
 desktop ran at native resolution on both the internal panel and an external
@@ -67,6 +67,7 @@ Build order (the order the script uses):
     cutefish-text-editor
     cutefish-video-player
     cutefish-calculator
+    cutefish-calendar
     cutefish-clock
     cutefish-disk-utility
     cutefish-preview
