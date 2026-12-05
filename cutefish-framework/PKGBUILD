@@ -1,0 +1,48 @@
+pkgname=cutefish-framework
+pkgver=1.0.20261129   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish framework libraries: system service clients, file access and PDF (with PDFium)'
+arch=('x86_64')
+url='https://github.com/cutefishos/cutefish-framework'
+# The repository LICENSE is BSD-style (Copyright 2026 Reion Wong, the same
+# wording as the toolkit; its clause count was not checked). PDFium is built into
+# libcutefish-pdf, and third_party/pdfium/LICENSE is a BSD-style license too.
+license=('BSD-3-Clause')
+# Runtime libraries: the NEEDED entries of the libcutefish-*-client, -files and
+# -pdf libraries, mapped to their packages with pacman -Qqo. abseil-cpp has a
+# versioned soname, so this package must be rebuilt when abseil-cpp changes it.
+depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'abseil-cpp' 'fontconfig'
+         'freetype2' 'harfbuzz' 'highway' 'icu' 'libjpeg-turbo' 'lcms2' 'openjpeg2'
+         'libpipewire' 'libpng' 'zlib')
+# clang and python are carried over from the toolkit and were not confirmed here.
+makedepends=('git' 'cmake' 'ninja' 'clang' 'python')
+options=('!lto')
+source=("git+https://github.com/cutefishos/cutefish-framework.git#commit=c738f9b")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+prepare() {
+  # PDFium is fetched at a pinned revision (needs network). The script is run
+  # from the parent directory, as the SlackBuild does.
+  "$pkgname/scripts/fetch-pdfium.sh"
+}
+
+build() {
+  cmake -S "$pkgname" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  [ -f "$pkgname/LICENSE" ] && install -Dm644 "$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  [ -f "$pkgname/third_party/pdfium/LICENSE" ] && install -Dm644 "$pkgname/third_party/pdfium/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/pdfium-LICENSE"
+  return 0
+}

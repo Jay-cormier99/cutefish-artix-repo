@@ -1,0 +1,35 @@
+pkgname=cutefish-preview
+_repo=preview
+pkgver=1.0.20261129   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish image viewer'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# BSD-style LICENSE (Copyright 2026 Reion Wong). It is assumed to be the 3-clause form,
+# like the toolkit's; the clause count was not checked here.
+license=('BSD-3-Clause')
+# Runtime libraries: the NEEDED entries of the installed files, mapped to their
+# packages with pacman -Qqo.
+depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'libpng')
+makedepends=('git' 'cmake' 'ninja')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=4973417")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+build() {
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

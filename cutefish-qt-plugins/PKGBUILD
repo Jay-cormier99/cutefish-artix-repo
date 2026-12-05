@@ -1,0 +1,46 @@
+pkgname=cutefish-qt-plugins
+_repo=qt-plugins
+pkgver=1.0.20261101   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish Qt platform theme, scrolling plugins and image format plugins'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# BSD-style LICENSE (Copyright 2026 Reion Wong). It is assumed to be the 3-clause form,
+# like the toolkit's; the clause count was not checked here.
+license=('BSD-3-Clause')
+# Runtime libraries: the NEEDED entries of the installed files, mapped to their
+# packages with pacman -Qqo.
+depends=('glibc' 'libgcc' 'libstdc++' 'libglvnd' 'libxkbcommon' 'wayland' 'qt6-base' 'qt6-declarative' 'cairo' 'gdk-pixbuf2' 'glib2' 'libheif' 'libjxl' 'librsvg')
+makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=8d79992")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+prepare() {
+  cd "$_repo"
+  # Written against Qt 6.8.2; in Qt 6.12 QWindowSystemInterface::handleThemeChange takes no window.
+  # Replace the loop over all windows with one windowless call.
+  perl -0pi -e 's/for \(auto \*window : qGuiApp->allWindows\(\)\) \{\s*QWindowSystemInterface::handleThemeChange\(window\);\s*\}/QWindowSystemInterface::handleThemeChange();/' platformtheme/platformtheme.cpp
+  grep -q 'handleThemeChange(window)' platformtheme/platformtheme.cpp && { echo 'the Qt 6.12 edit did not apply'; return 1; }
+  return 0
+}
+
+build() {
+  # qtpaths6 is in /usr/lib/qt6/bin, which is not on PATH.
+  export PATH="$PATH:/usr/lib/qt6/bin"
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

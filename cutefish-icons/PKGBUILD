@@ -1,0 +1,37 @@
+pkgname=cutefish-icons
+_repo=icons
+pkgver=1.0.20261120   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish icon theme'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# LICENSE is the GNU GPL, version 3 (29 June 2007). Whether later versions are allowed was not checked.
+license=('GPL-3.0-only')
+# Runtime libraries: the NEEDED entries of the installed files, mapped to their
+# packages with pacman -Qqo.
+depends=()
+makedepends=('git' 'cmake' 'ninja')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=79e9253")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+build() {
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  # The theme ships executable files and dangling links.
+  find "$pkgdir/usr/share/icons" -type f -exec chmod 644 {} +
+  find "$pkgdir/usr/share/icons" -xtype l -delete
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

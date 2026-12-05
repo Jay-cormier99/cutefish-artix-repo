@@ -1,0 +1,27 @@
+pkgname=lzfse
+pkgver=1.0
+pkgrel=1
+pkgdesc='Apple LZFSE compression library and command line tool'
+arch=('x86_64')
+url='https://github.com/lzfse/lzfse'
+license=('BSD-3-Clause')
+depends=('glibc')
+makedepends=('cmake' 'ninja')
+source=("$pkgname-$pkgver.tar.gz::https://github.com/lzfse/lzfse/archive/lzfse-$pkgver.tar.gz")
+sha512sums=('9d7ca44e6d3d2bdf4b82b0eb66c14922369b8b6fe2cf891187a77c6708b8d26c2c1b2ccddec6059e85dbbbb37c497419549f02812b5f34d06238ac246a8cf912')
+
+build() {
+  # lzfse declares an old cmake_minimum_required that CMake 4 refuses.
+  cmake -S "$pkgname-$pkgname-$pkgver" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -DBUILD_SHARED_LIBS=ON
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$pkgname-$pkgname-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

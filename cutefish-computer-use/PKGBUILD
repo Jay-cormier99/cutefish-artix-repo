@@ -1,0 +1,42 @@
+pkgname=cutefish-computer-use
+_repo=cutefish-computer-use
+pkgver=1.0.20261114   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish computer-use tool for AI agents'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# BSD-style LICENSE (Copyright 2026 Reion Wong). It is assumed to be the 3-clause form,
+# like the toolkit's; the clause count was not checked here.
+license=('BSD-3-Clause')
+# Runtime libraries: the NEEDED entries of the binary (only libc and libgcc_s).
+# It also runs busctl, which is owned by the elogind package on Artix
+# (pacman -Qo /usr/bin/busctl), so elogind is added by hand.
+depends=('glibc' 'libgcc' 'elogind')
+makedepends=('git' 'rust')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=785bf14")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+prepare() {
+  cd "$_repo"
+  # .cargo/config.toml points Cargo at Debian's offline crate registry.
+  rm -rf .cargo
+  # The crates are downloaded here, so this step needs network.
+  export CARGO_HOME="$srcdir/cargo-home"
+  cargo fetch --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$_repo"
+  export CARGO_HOME="$srcdir/cargo-home"
+  cargo build --release
+}
+
+package() {
+  install -Dm755 "$_repo/target/release/cutefish-computer-use" "$pkgdir/usr/bin/cutefish-computer-use"
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,60 @@
+pkgname=cutefish-core
+_repo=cutefish-core
+pkgver=1.0.20261130   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish session, application runtime, system services and polkit agent'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# BSD-style LICENSE (Copyright 2026 Reion Wong). It is assumed to be the 3-clause form,
+# like the toolkit's; the clause count was not checked here.
+license=('BSD-3-Clause')
+# Runtime libraries: the NEEDED entries of the installed files, mapped to their
+# packages with pacman -Qqo (dbus and polkit are added by hand: the session script runs dbus-run-session and the
+# polkit agent needs polkit; they do not show up as linked libraries).
+depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'fontconfig' 'libelogind' 'libpipewire' 'libdrm' 'libva' 'mesa' 'wayland' 'ffmpeg' 'dbus' 'polkit')
+makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=77e8490")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+prepare() {
+  cd "$_repo"
+  # No libsystemd here; elogind provides sd-bus.
+  for f in common session appruntime cutefish-services; do
+    sed -i 's/IMPORTED_TARGET libsystemd)/IMPORTED_TARGET libelogind)/' "$f/CMakeLists.txt"
+  done
+  # No systemd --user bus and no journal: start a session bus if the display
+  # manager did not, and keep the session output in a log file.
+  cat > "$srcdir/session-snippet" <<'EOF'
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+    exec dbus-run-session "$0" "$@"
+fi
+log="${XDG_STATE_HOME:-$HOME/.local/state}/cutefish/session.log"
+mkdir -p "${log%/*}"
+[ -f "$log" ] && mv -f "$log" "$log.old"
+exec >"$log" 2>&1
+EOF
+  sed -i "2r $srcdir/session-snippet" session/cutefish-wayland-session
+}
+
+build() {
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  # systemd units and drop-ins are of no use here.
+  rm -rf "$pkgdir/usr/lib/systemd"
+  # systemd would create this from StateDirectory=.
+  install -dm755 "$pkgdir/var/lib/cutefish-privacy"
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

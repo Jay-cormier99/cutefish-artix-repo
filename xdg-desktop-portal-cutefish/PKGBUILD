@@ -1,0 +1,43 @@
+pkgname=xdg-desktop-portal-cutefish
+_repo=xdg-desktop-portal-cutefish
+pkgver=1.0.20261130   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='xdg-desktop-portal backend for Cutefish (file chooser, settings, inhibit, screencast)'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# BSD-style LICENSE (Copyright 2026 Reion Wong). It is assumed to be the 3-clause form,
+# like the toolkit's; the clause count was not checked here.
+license=('BSD-3-Clause')
+# Runtime libraries: the NEEDED entries of the installed files, mapped to their
+# packages with pacman -Qqo (xdg-desktop-portal is added by hand: it is the frontend this backend serves).
+depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'libelogind' 'libdrm' 'libpipewire' 'mesa' 'wayland' 'xdg-desktop-portal')
+makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=ae7c5f9")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+prepare() {
+  cd "$_repo"
+  # No libsystemd here; elogind provides sd-bus.
+  sed -i 's/IMPORTED_TARGET libsystemd)/IMPORTED_TARGET libelogind)/' CMakeLists.txt
+}
+
+build() {
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  # The portal is started by its D-Bus file; the systemd user unit is of no use here.
+  rm -rf "$pkgdir/usr/lib/systemd"
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

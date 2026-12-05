@@ -1,0 +1,17 @@
+pkgname=cutefish-desktop
+pkgver=1.0
+pkgrel=1
+pkgdesc='Cutefish desktop (meta package) for Artix with elogind'
+arch=('any')
+url='https://github.com/cutefishos'
+license=('custom')   # meta package with no files of its own
+depends=('cutefish-core' 'cutefish-compositor' 'cutefish-icons' 'cutefish-wallpapers'
+         'cutefish-filemanager' 'cutefish-settings' 'xdg-desktop-portal-cutefish'
+         'cutefish-terminal' 'cutefish-qt-plugins' 'cutefish-text-editor' 'cutefish-video-player'
+         'cutefish-calculator' 'cutefish-preview' 'cutefish-system-monitor' 'cutefish-computer-use'
+         'esettingsd')
+# The compositor reads its list of trusted executables at startup, so
+# cutefish-computer-use has to be installed before the first Cutefish login.
+# The calendar is not packaged (it needs libical 3.x).
+
+package() { :; }

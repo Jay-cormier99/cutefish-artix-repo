@@ -1,0 +1,41 @@
+pkgname=cutefish-compositor
+_repo=cutefish-compositor
+pkgver=1.0.20261130   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish Wayland compositor, lock screen helper and screenshot tool'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+# BSD-style LICENSE (Copyright 2026 Reion Wong). It is assumed to be the 3-clause form,
+# like the toolkit's; the clause count was not checked here.
+# The repository also ships LICENSE.apsl, LICENSE.chromium and LICENSE.sommelier for
+# code taken from other projects; all four files are installed. Their exact license names were not checked.
+license=('BSD-3-Clause' 'custom')
+# Runtime libraries: the NEEDED entries of the installed files, mapped to their
+# packages with pacman -Qqo.
+depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'fontconfig' 'freetype2' 'harfbuzz' 'libdrm' 'libglvnd' 'libinput' 'libpipewire' 'libudev' 'libxcb' 'libxkbcommon' 'mesa' 'pam' 'seatd' 'wayland')
+makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
+optdepends=('xorg-xwayland: run X11 applications (started on demand by the compositor)')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=1b8dffb")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+build() {
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$_repo/LICENSE.apsl" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.apsl"
+  install -Dm644 "$_repo/LICENSE.chromium" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.chromium"
+  install -Dm644 "$_repo/LICENSE.sommelier" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.sommelier"
+}

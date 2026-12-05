@@ -1,0 +1,49 @@
+pkgname=cutefish-toolkit
+pkgver=1.0.20261130   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Cutefish C++ UI toolkit, drawn with Skia'
+arch=('x86_64')
+url='https://github.com/cutefishos/cutefish-toolkit'
+license=('BSD-3-Clause')   # LICENSE: Copyright 2026 Reion Wong, with the no-endorsement clause
+# Runtime libraries: the NEEDED entries of libcutefish-toolkit*.so, mapped to
+# their packages with pacman -Qqo.
+depends=('glibc' 'libgcc' 'libstdc++' 'libelogind' 'libglvnd' 'expat' 'fontconfig'
+         'freetype2' 'harfbuzz' 'libheif' 'icu' 'libjpeg-turbo' 'libpng' 'libtiff'
+         'wayland' 'libwebp' 'libxkbcommon' 'zlib')
+# python is assumed by the Skia fetch script and was not confirmed.
+makedepends=('git' 'cmake' 'ninja' 'clang' 'python' 'wayland-protocols')
+# makepkg warns that libcutefish-toolkit.so contains a reference to $srcdir. The
+# only string is the path of a Skia header (SkEncodedOrigin.h), which is
+# diagnostic text, so the warning is left alone.
+# LTO is off because Skia is built with its own toolchain settings.
+options=('!lto')
+source=("git+https://github.com/cutefishos/cutefish-toolkit.git#commit=1bd897e")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+prepare() {
+  # No libsystemd here; elogind provides sd-bus.
+  sed -i 's/IMPORTED_TARGET libsystemd)/IMPORTED_TARGET libelogind)/' "$pkgname/CMakeLists.txt"
+  # Skia is fetched at a pinned revision (about 1 GB, needs network). The
+  # script is run from the parent directory, as the SlackBuild does.
+  "$pkgname/scripts/fetch-skia.sh"
+}
+
+build() {
+  cmake -S "$pkgname" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  [ -f "$pkgname/LICENSE" ] && install -Dm644 "$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  return 0
+}
