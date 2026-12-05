@@ -1,0 +1,39 @@
+pkgname=cutefish-disk-utility
+_repo=disk-utility
+pkgver=1.0.20261203   # replaced by pkgver() below
+pkgrel=1
+pkgdesc='Disk utility for the Cutefish desktop'
+arch=('x86_64')
+url="https://github.com/cutefishos/$_repo"
+license=('BSD-3-Clause')
+depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'udisks2')
+optdepends=(
+  'e2fsprogs: format ext4'
+  'exfatprogs: format exFAT'
+  'dosfstools: format FAT32'
+  'ntfs-3g: format NTFS'
+  'btrfs-progs: format Btrfs'
+  'xfsprogs: format XFS'
+)
+makedepends=('git' 'cmake' 'ninja')
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=d0f7bfe")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$_repo"
+  printf '1.0.%s' "$(git log -1 --format=%cd --date=format:%Y%m%d)"
+}
+
+build() {
+  cmake -S "$_repo" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  install -Dm644 "$_repo/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
