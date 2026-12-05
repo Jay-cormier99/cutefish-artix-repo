@@ -8,7 +8,7 @@ Upstream: https://github.com/cutefishos
 
 ## What this is
 
-A set of 20 PKGBUILDs for the Cutefish desktop components, plus a build
+A set of 21 PKGBUILDs for the Cutefish desktop components, plus a build
 script that builds and installs them in dependency order. Every package in
 this repository built and installed cleanly on the hardware above, and the
 desktop ran at native resolution on both the internal panel and an external
@@ -67,6 +67,7 @@ Build order (the order the script uses):
     cutefish-text-editor
     cutefish-video-player
     cutefish-calculator
+    cutefish-clock
     cutefish-preview
     cutefish-system-monitor
     cutefish-computer-use
@@ -138,7 +139,8 @@ If the session fails to start, the log is:
 - cutefish-dm: SDDM is used instead.
 - cutefish-installer, packaging, plymouth-theme: distribution
   infrastructure, out of scope for a packaging repo.
-- clock, disk-utility: optional apps, not packaged. They follow the same
+  toolkit-based PKGBUILD pattern as calculator and could be added.
+- disk-utility: optional app, not packaged. It follows the same
   toolkit-based PKGBUILD pattern as calculator and could be added.
 - cutefish-webkit: WebKit/WPE port. Large build, no current component in
   this repo depends on it.
