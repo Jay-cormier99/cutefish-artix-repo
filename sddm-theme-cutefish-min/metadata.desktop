@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=Cutefish Minimal
+Description=Minimal Cutefish-style SDDM theme
+Author=kev
+Email=
+Website=
+Version=1.0
+License=BSD-3-Clause
+QtVersion=6
+Type=sddm-theme
+ConfigFile=theme.conf
+MainScript=Main.qml

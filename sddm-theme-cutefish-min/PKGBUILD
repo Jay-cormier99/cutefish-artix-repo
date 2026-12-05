@@ -1,0 +1,18 @@
+pkgname=sddm-theme-cutefish-min
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Minimal Cutefish-style SDDM theme (Qt6, no FishUI dependency)'
+arch=('any')
+url='https://github.com/Jay-cormier99/cutefish-artix-repo'
+license=('BSD-3-Clause')
+depends=('sddm')
+source=('Main.qml' 'metadata.desktop' 'theme.conf')
+
+package() {
+  install -d "$pkgdir/usr/share/sddm/themes/cutefish-min"
+  install -m644 Main.qml metadata.desktop theme.conf \
+    "$pkgdir/usr/share/sddm/themes/cutefish-min/"
+}
+sha256sums=('e10e0daf3b978f8eb2335b69b247995086118529679452647e829dd6da6d1e18'
+            '907ecbfb46370011e5994689257fac7f28cb54aca2f19d7aa70c99c14a84a985'
+            '11329a4e8c0cac39eb36e36da40df758f8b8a88fa01bff312c88d9751e60768d')

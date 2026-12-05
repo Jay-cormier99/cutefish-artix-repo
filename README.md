@@ -130,6 +130,18 @@ If the session fails to start, the log is:
     ~/.local/state/cutefish/session.log
     ~/.local/state/cutefish/session.log.old
 
+## Optional: SDDM theme
+
+sddm-theme-cutefish-min is a self-contained Cutefish-style SDDM theme
+(Qt6, no FishUI dependency). It is not built by build-all.sh. To install:
+
+    cd sddm-theme-cutefish-min && makepkg -si
+
+Then set it in /etc/sddm.conf:
+
+    [Theme]
+    Current=cutefish-min
+
 ## Not included
 
 - cutefish-calendar: builds and runs, but requires a source patch for
