@@ -10,7 +10,8 @@ depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'libical' 'icu' 'curl')
 makedepends=('git' 'cmake' 'ninja')
 source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=06ea29d"
         'calendar-libical4.patch')
-sha256sums=('SKIP' 'SKIP')
+sha256sums=('6a5dbedae200107312cf40e9ae17428f8d11581eb40ebc5174d20f68a6a3322f'
+            '891bacc6da635c2ba59ae7a8f7ea1812ddbf9518e8c4b4169b7a2d9ce3d968d7')
 
 pkgver() {
   cd "$_repo"
