@@ -6,7 +6,7 @@ pkgdesc='Clock, alarms, stopwatch and timers for the Cutefish desktop'
 arch=('x86_64')
 url="https://github.com/cutefishos/$_repo"
 license=('BSD-3-Clause')
-depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'qt6-base' 'qt6-declarative')
+depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'icu' 'libpipewire' 'libelogind')
 makedepends=('git' 'cmake' 'ninja')
 source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=2cf21a0")
 sha256sums=('SKIP')
