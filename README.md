@@ -145,15 +145,9 @@ Then set it in /etc/sddm.conf:
 
 ## Not included
 
-- cutefish-calendar: builds and runs, but requires a source patch for
-  libical 4 (Artix ships 4.0.8; the calendar targets 3.x). The patch is
-  written and the calendar was tested in a VM, but it has not been built on
-  hardware from this repo. The patch and a full writeup are kept separately.
-  It can be added as a package later.
 - cutefish-dm: SDDM is used instead.
 - cutefish-installer, packaging, plymouth-theme: distribution
   infrastructure, out of scope for a packaging repo.
-  toolkit-based PKGBUILD pattern as calculator and could be added.
 - cutefish-webkit: WebKit/WPE port. Large build, no current component in
   this repo depends on it.
 
@@ -166,6 +160,9 @@ Then set it in /etc/sddm.conf:
   provides the sd-bus symbols the toolkit uses.
 - cutefish-toolkit builds with !lto because Skia is built with its own
   toolchain settings.
+- cutefish-calendar applies calendar-libical4.patch in prepare(): upstream
+  targets libical 3.x and Artix ships 4.0.8. The patch is in the package
+  directory.
 - Skia and PDFium are fetched by upstream scripts in prepare(), not declared
   in source=(). They are pinned by the scripts' own revisions but are not
   checksum-verified by makepkg.
