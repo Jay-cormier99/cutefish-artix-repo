@@ -167,6 +167,22 @@ Then set it in /etc/sddm.conf:
   in source=(). They are pinned by the scripts' own revisions but are not
   checksum-verified by makepkg.
 
+## Testing the calendar
+
+The calendar's test suite is locale-sensitive. Under en_CA.UTF-8, 3 of 86
+tests fail (EditorTest.ReadsTypedTimes, EditorTest.EveryListedTimeReadsBack,
+EditorTest.AnEndBeforeTheStartCannotBeSaved) because the expected time
+strings do not include the U+202F narrow no-break space that en_CA emits
+before a.m./p.m. All 86 pass under en_US.UTF-8. The calendar itself is
+correct; the test assertions assume a locale.
+
+To build and run the tests from a clone of the calendar sources:
+
+    cmake -S . -B build-test -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+    cmake --build build-test -j$(nproc)
+    cd build-test
+    LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 dbus-run-session -- ctest --output-on-failure
+
 ## License
 
 The PKGBUILDs in this repository are provided as-is. Upstream components
