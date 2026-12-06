@@ -52,6 +52,9 @@ From the official Artix repositories, before building:
 - `esettingsd` provides `timedate1`, `hostname1` and `locale1` so Cutefish Settings can
   change the time zone, device name and locale. Without it, those Settings changes are
   accepted but do not apply.
+- If `blocaled` is installed (a stand-alone localed in the `world` repo),
+  `build-all.sh` removes it: two localed implementations would compete for the
+  `locale1` D-Bus service that `esettingsd` provides.
 - `lzfse` and `libghostty-vt` are built from this repo. `lzfse` is not in the Artix
   repos; `libghostty-vt` is required by `cutefish-terminal`.
 - Libraries each PKGBUILD declares (`libical`, Qt6, and so on) are resolved
