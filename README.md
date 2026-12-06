@@ -1,39 +1,39 @@
 # Cutefish Artix Repository
 
-PKGBUILDs for building the Cutefish desktop on Artix Linux with dinit.
-Verified on an ASUS TUF Gaming A16 (AMD Radeon 660M + NVIDIA RTX 4050)
-running Artix with dinit, SDDM and KDE Plasma as fallback.
+PKGBUILDs for building the Cutefish desktop on Artix Linux with dinit. Verified on an
+ASUS TUF Gaming A16 (AMD Radeon 660M + NVIDIA RTX 4050) running Artix with dinit, SDDM
+and KDE Plasma as fallback.
 
 Upstream: https://github.com/cutefishos
 
 ## Starting point
 
-The packages were developed and tested on a base install of **Artix Linux
-with dinit and KDE Plasma**:
+The packages were developed and tested on a base install of Artix Linux with dinit and
+KDE Plasma:
 
-    https://download.artixlinux.org/iso/artix-plasma-dinit-20261104-x86_64.iso
+https://download.artixlinux.org/iso/artix-plasma-dinit-20261104-x86_64.iso
 
-The port follows the pin-and-patch methodology of rizitis's Slackware
-Cutefish port:
+The port follows the pin-and-patch methodology of rizitis's Slackware Cutefish port:
 
-    https://forge.slackware.nl/rizitis/Cutefish/src/commit/6cd081d5a49fa9fd75b9b9e026e61cfe6ae4bb5b/PORTING.md
+https://forge.slackware.nl/rizitis/Cutefish/src/commit/6cd081d5a49fa9fd75b9b9e026e61cfe6ae4bb5b/PORTING.md
 
-That port mapped the systemd surface of each component; this repository
-adapts that map to Artix with dinit and elogind.
+That port mapped the systemd surface of each component; this repository adapts that map
+to Artix with dinit and elogind.
 
 ## What this is
 
-A set of 23 PKGBUILDs for the Cutefish desktop components, plus a build
-script that builds and installs them in dependency order. Every package in
-this repository built and installed cleanly on the hardware above, and the
-desktop ran at native resolution on both the internal panel and an external
-monitor.
+23 PKGBUILDs built by `build-all.sh` in dependency order, plus one optional SDDM theme
+(`sddm-theme-cutefish-min`) that is built separately. Every package built and installed
+cleanly on the hardware above, and the desktop ran at native resolution on both the
+internal panel and an external monitor.
 
 ## What this is not
 
 - Not an ISO. This is a packaging repo for an existing Artix install.
-- Not upstream. These PKGBUILDs pin upstream commits; they do not modify
-  sources except where noted (the toolkit's libsystemd to libelogind rename).
+- Not upstream. These PKGBUILDs pin upstream commits. Sources are modified in three
+  kinds of places, all in `prepare()`: the `libsystemd` → `libelogind` rename,
+  `cutefish-core`'s session-log snippet, and the calendar's `calendar-libical4.patch`
+  (see "Notes on the PKGBUILDs").
 - Not complete. See "Not included" below.
 
 ## Prerequisites
@@ -43,16 +43,16 @@ From the official Artix repositories, before building:
     sudo pacman -S --needed base-devel git cmake ninja clang libheif \
         wayland-protocols seatd esettingsd
 
-- seatd is required by the compositor's depends=() even when elogind is the
-  active seat manager.
-- esettingsd provides timedate1, hostname1 and locale1 so Cutefish Settings
-  can change the time zone, device name and locale. Without it, those
-  Settings changes are accepted but do not apply.
-- lzfse and libghostty-vt are built from this repo. lzfse is not in the
-  Artix repos; libghostty-vt is required by cutefish-terminal.
+- `seatd` is required by the compositor's `depends=()` even when elogind is the active
+  seat manager.
+- `esettingsd` provides `timedate1`, `hostname1` and `locale1` so Cutefish Settings can
+  change the time zone, device name and locale. Without it, those Settings changes are
+  accepted but do not apply.
+- `lzfse` and `libghostty-vt` are built from this repo. `lzfse` is not in the Artix
+  repos; `libghostty-vt` is required by `cutefish-terminal`.
 
-Network access is needed during the build: cutefish-toolkit fetches Skia
-(about 1 GB) and cutefish-framework fetches PDFium in prepare().
+Network access is needed during the build: `cutefish-toolkit` fetches Skia (about 1 GB)
+and `cutefish-framework` fetches PDFium in `prepare()`.
 
 ## Build
 
@@ -60,137 +60,146 @@ Network access is needed during the build: cutefish-toolkit fetches Skia
     cd cutefish-artix-repo
     ./build-all.sh
 
-build-all.sh sets PKGDEST=$HOME/pkgs if unset, builds each package with
-makepkg -sf, and installs it with pacman -U. It stops on the first failure
-and prints the log path.
+`build-all.sh` sets `PKGDEST=$HOME/pkgs` if unset, builds each package with
+`makepkg -sf`, and installs it with `pacman -U`. It stops on the first failure and
+prints the log path.
 
 Build order (the order the script uses):
 
-    lzfse
-    libghostty-vt
-    cutefish-toolkit
-    cutefish-framework
-    cutefish-core
-    cutefish-compositor
-    cutefish-icons
-    cutefish-wallpapers
-    cutefish-filemanager
-    cutefish-settings
-    xdg-desktop-portal-cutefish
-    cutefish-terminal
-    cutefish-qt-plugins
-    cutefish-text-editor
-    cutefish-video-player
-    cutefish-calculator
-    cutefish-calendar
-    cutefish-clock
-    cutefish-disk-utility
-    cutefish-preview
-    cutefish-system-monitor
-    cutefish-computer-use
-    cutefish-desktop
+1. lzfse
+2. libghostty-vt
+3. cutefish-toolkit
+4. cutefish-framework
+5. cutefish-core
+6. cutefish-compositor
+7. cutefish-icons
+8. cutefish-wallpapers
+9. cutefish-filemanager
+10. cutefish-settings
+11. xdg-desktop-portal-cutefish
+12. cutefish-terminal
+13. cutefish-qt-plugins
+14. cutefish-text-editor
+15. cutefish-video-player
+16. cutefish-calculator
+17. cutefish-calendar
+18. cutefish-clock
+19. cutefish-disk-utility
+20. cutefish-preview
+21. cutefish-system-monitor
+22. cutefish-computer-use
+23. cutefish-desktop
 
-The first two are dependencies, not Cutefish components. The last is a meta
-package.
+The first two are dependencies, not Cutefish components. The last is a meta package.
 
 ## Hybrid AMD/NVIDIA laptops
 
-On laptops where the BIOS MUX routes the internal panel to the NVIDIA GPU,
-Cutefish's compositor cannot drive the panel through the AMD iGPU. The
-working configuration found in testing:
+On laptops where the BIOS MUX routes the internal panel to the NVIDIA GPU, Cutefish's
+compositor cannot drive the panel through the AMD iGPU. The working configuration found
+in testing:
 
-1. Install the NVIDIA proprietary driver with early KMS:
+Install the NVIDIA proprietary driver with early KMS:
 
-       sudo pacman -S nvidia-open nvidia-utils-dinit
+    sudo pacman -S nvidia-open nvidia-utils-dinit
 
-2. Ensure /etc/mkinitcpio.conf has:
+Ensure `/etc/mkinitcpio.conf` has:
 
-       MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
+    MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 
-   and rebuild:
+and rebuild:
 
-       sudo mkinitcpio -P
+    sudo mkinitcpio -P
 
-3. Add nvidia-drm.modeset=1 to the kernel command line if it is not already
-   set by the nvidia-utils package.
+Add `nvidia-drm.modeset=1` to the kernel command line if it is not already set by the
+`nvidia-utils` package.
 
-With this configuration the compositor opens the NVIDIA card, which owns
-the panel, and both the internal and external displays come up at native
-resolution. No WLR_DRM_DEVICES, SEATD_SOCK, udev rule, or session-file edit
-is needed.
+With this configuration the compositor opens the NVIDIA card, which owns the panel, and
+both the internal and external displays come up at native resolution. No
+`WLR_DRM_DEVICES`, `SEATD_SOCK`, udev rule, or session-file edit is needed.
 
-If the panel is on the AMD iGPU instead (Hybrid MUX mode), Cutefish uses
-amdgpu and the NVIDIA driver is not required for the session.
+If the panel is on the AMD iGPU instead (Hybrid MUX mode), Cutefish uses `amdgpu` and
+the NVIDIA driver is not required for the session.
 
 ## External monitor brightness
 
-The Cutefish Settings brightness slider controls the internal panel only.
-It does not dim external monitors. For an external DDC/CI-capable monitor:
+The Cutefish Settings brightness slider controls the internal panel only. It does not
+dim external monitors. For an external DDC/CI-capable monitor:
 
     ddcutil detect
     ddcutil setvcp 10 <value>    # 0-100
 
-i2c-dev is loaded by /usr/lib/modules-load.d/cutefish-ddc.conf, which the
-cutefish-settings package installs. ddcutil is a separate package from the
-Artix repos.
+`i2c-dev` is loaded by `/usr/lib/modules-load.d/cutefish-ddc.conf`, which the
+`cutefish-settings` package installs. `ddcutil` is a separate package from the Artix
+repos.
 
 ## Session
 
 The Cutefish Wayland session is installed as
-/usr/share/wayland-sessions/cutefish-wayland.desktop and is selected at the
-SDDM login screen. SDDM is used instead of cutefish-dm, which is not
-packaged here.
+`/usr/share/wayland-sessions/cutefish-wayland.desktop` and is selected at the SDDM login
+screen. SDDM is used instead of `cutefish-dm`, which is not packaged here.
 
-If the session fails to start, the log is:
+The session is launched through `/usr/bin/cutefish-wayland-session`, a wrapper that
+redirects the session tree's output to `~/.local/state/cutefish/session.log` (previous
+runs in `session.log.old`), regardless of how the session is launched.
 
-    ~/.local/state/cutefish/session.log
-    ~/.local/state/cutefish/session.log.old
+If the session fails to start, check, in order:
+
+- `~/.local/state/cutefish/session.log` and `session.log.old`
+- `/var/log/sddm.log`, which records the SDDM daemon, greeter and auth helper, and
+  `sudo cat /var/lib/sddm/.local/share/sddm.log`, which it owns. On Artix with dinit
+  there is no systemd journal; the dinit service (`/etc/dinit.d/sddm`) runs the daemon
+  directly and SDDM writes its own log files.
 
 ## Optional: SDDM theme
 
-sddm-theme-cutefish-min is a self-contained Cutefish-style SDDM theme
-(Qt6, no FishUI dependency). It is not built by build-all.sh. To install,
-from the repository root:
+`sddm-theme-cutefish-min` is a self-contained Cutefish-style SDDM theme (Qt6, no FishUI
+dependency). It is not built by `build-all.sh`. To install, from the repository root:
 
     cd sddm-theme-cutefish-min && makepkg -si
 
-Then set it in /etc/sddm.conf:
+Then set it in `/etc/sddm.conf`:
 
     [Theme]
     Current=cutefish-min
 
 ## Not included
 
-- cutefish-dm: SDDM is used instead.
-- cutefish-installer, packaging, plymouth-theme: distribution
-  infrastructure, out of scope for a packaging repo.
-- cutefish-webkit: WebKit/WPE port. Large build, no current component in
-  this repo depends on it.
+- `cutefish-dm`: SDDM is used instead.
+- `cutefish-installer`, `packaging`, `plymouth-theme`: distribution infrastructure, out
+  of scope for a packaging repo.
+- `cutefish-webkit`: WebKit/WPE port. Large build, no current component in this repo
+  depends on it.
 
 ## Notes on the PKGBUILDs
 
-- Sources are pinned to upstream commits (#commit=...), and pkgver() stamps
-  the commit date. This keeps builds reproducible while upstream moves.
-- cutefish-toolkit applies one source change in prepare(): libsystemd to
-  libelogind in CMakeLists.txt, because Artix has no systemd. elogind
-  provides the sd-bus symbols the toolkit uses.
-- cutefish-toolkit builds with !lto because Skia is built with its own
-  toolchain settings.
-- cutefish-calendar applies calendar-libical4.patch in prepare(): upstream
-  targets libical 3.x and Artix ships 4.0.8. The patch is in the package
-  directory.
-- Skia and PDFium are fetched by upstream scripts in prepare(), not declared
-  in source=(). They are pinned by the scripts' own revisions but are not
-  checksum-verified by makepkg.
+- Sources are pinned to upstream commits (`#commit=...`), and `pkgver()` stamps the
+  commit date. This keeps builds reproducible while upstream moves.
+- Four packages apply the same source change in `prepare()`: `libsystemd` →
+  `libelogind` in their CMake files (`cutefish-toolkit`, `cutefish-core`,
+  `cutefish-settings` and `xdg-desktop-portal-cutefish`), because Artix has no systemd.
+  `elogind` exposes the logind session/seat API (`sd_session`, `sd_login_monitor`,
+  `login1`) that these components use in place of libsystemd's.
+- `cutefish-core` also inserts a log-redirect snippet into upstream's
+  `session/cutefish-wayland-session` script in `prepare()`; this is what writes
+  `~/.local/state/cutefish/session.log` (see "Session").
+- `cutefish-toolkit` builds with `!lto` because Skia is built with its own toolchain
+  settings.
+- `cutefish-calendar` applies `calendar-libical4.patch` in `prepare()`: upstream targets
+  libical 3.x and Artix ships 4.0.8. The patch is in the package directory.
+- `libghostty-vt` rewrites staged `/usr` paths during packaging; this does not touch
+  upstream sources.
+- Skia and PDFium are fetched by upstream scripts in `prepare()`, not declared in
+  `source=()`. They are pinned by the scripts' own revisions but are not checksum-
+  verified by `makepkg`.
 
 ## Testing the calendar
 
-The calendar's test suite is locale-sensitive. Under en_CA.UTF-8, 3 of 86
-tests fail (EditorTest.ReadsTypedTimes, EditorTest.EveryListedTimeReadsBack,
-EditorTest.AnEndBeforeTheStartCannotBeSaved) because the expected time
-strings do not include the U+202F narrow no-break space that en_CA emits
-before a.m./p.m. All 86 pass under en_US.UTF-8. The calendar itself is
-correct; the test assertions assume a locale.
+The calendar's test suite is locale-sensitive. Under `en_CA.UTF-8`, 3 of 86 tests fail
+(`EditorTest.ReadsTypedTimes`, `EditorTest.EveryListedTimeReadsBack`,
+`EditorTest.AnEndBeforeTheStartCannotBeSaved`) because the expected time strings do not
+include the U+202F narrow no-break space that `en_CA` emits before a.m./p.m. All 86 pass
+under `en_US.UTF-8`. The calendar itself is correct; the test assertions assume a
+locale.
 
 To build and run the tests from a clone of the calendar sources:
 
@@ -201,7 +210,6 @@ To build and run the tests from a clone of the calendar sources:
 
 ## License
 
-The PKGBUILDs in this repository are provided as-is. Upstream components
-carry their own licenses (mostly BSD-3-Clause; the terminal is MIT; the icon
-theme is GPL-3.0; wallpapers are Other). See each upstream repository's
-LICENSE.
+The PKGBUILDs in this repository are provided as-is. Upstream components carry their own
+licenses (mostly BSD-3-Clause; the terminal is MIT; the icon theme is GPL-3.0; wallpapers
+are Other). See each upstream repository's LICENSE.
