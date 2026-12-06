@@ -6,6 +6,21 @@ running Artix with dinit, SDDM and KDE Plasma as fallback.
 
 Upstream: https://github.com/cutefishos
 
+## Starting point
+
+The packages were developed and tested on a base install of **Artix Linux
+with dinit and KDE Plasma**:
+
+    https://download.artixlinux.org/iso/artix-plasma-dinit-20261104-x86_64.iso
+
+The port follows the pin-and-patch methodology of rizitis's Slackware
+Cutefish port:
+
+    https://forge.slackware.nl/rizitis/Cutefish/src/commit/6cd081d5a49fa9fd75b9b9e026e61cfe6ae4bb5b/PORTING.md
+
+That port mapped the systemd surface of each component; this repository
+adapts that map to Artix with dinit and elogind.
+
 ## What this is
 
 A set of 23 PKGBUILDs for the Cutefish desktop components, plus a build
