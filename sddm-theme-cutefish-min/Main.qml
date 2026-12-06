@@ -70,7 +70,7 @@ Rectangle {
                 color: "#ffffff"
                 background: Rectangle { color: "transparent" }
                 font.pixelSize: 16
-                onAccepted: sddm.login(userModel.lastUser, passwordField.text, sessionModel.currentIndex)
+                onAccepted: sddm.login(userModel.lastUser, passwordField.text, sessionBox.currentIndex)
             }
         }
 
@@ -79,7 +79,7 @@ Rectangle {
             width: 320
             height: 44
             text: "Log In"
-            onClicked: sddm.login(userModel.lastUser, passwordField.text, sessionModel.currentIndex)
+            onClicked: sddm.login(userModel.lastUser, passwordField.text, sessionBox.currentIndex)
 
             background: Rectangle {
                 radius: 8

@@ -13,6 +13,6 @@ package() {
   install -m644 Main.qml metadata.desktop theme.conf \
     "$pkgdir/usr/share/sddm/themes/cutefish-min/"
 }
-sha256sums=('e10e0daf3b978f8eb2335b69b247995086118529679452647e829dd6da6d1e18'
+sha256sums=('5495883a54e2c1a9bdc7d9428d7cc9d1901095bbd6f74b424614485c16ffb4a8'
             '907ecbfb46370011e5994689257fac7f28cb54aca2f19d7aa70c99c14a84a985'
             '11329a4e8c0cac39eb36e36da40df758f8b8a88fa01bff312c88d9751e60768d')
