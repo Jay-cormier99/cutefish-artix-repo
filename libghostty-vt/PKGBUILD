@@ -1,6 +1,6 @@
 pkgname=libghostty-vt
 pkgver=1.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc='Ghostty terminal emulation library (libghostty-vt), as used by the Cutefish terminal'
 arch=('x86_64')
 url='https://github.com/ghostty-org/ghostty'
@@ -17,7 +17,7 @@ build() {
   cd ghostty
   # The generated .pc files contain the install prefix, so build into a
   # staging prefix and rewrite it to /usr in package().
-  zig build -Demit-lib-vt -Doptimize=ReleaseFast --prefix "$srcdir/stage/usr"
+  zig build -Demit-lib-vt -Doptimize=ReleaseSafe --prefix "$srcdir/stage/usr"
 }
 
 package() {
