@@ -23,15 +23,16 @@ to Artix with dinit and elogind.
 ## What this is
 
 23 PKGBUILDs built by `build-all.sh` in dependency order, plus one optional SDDM theme
-(`sddm-theme-cutefish-min`) that is built separately. Every package built and installed
-cleanly on the hardware above, and the desktop ran at native resolution on both the
-internal panel and an external monitor.
+(`sddm-theme-cutefish-min`) that is built separately — 24 PKGBUILDs in the repo in
+total. Every package built and installed cleanly on the hardware above, and the
+desktop ran at native resolution on both the internal panel and an external monitor.
 
 ## What this is not
 
 - Not an ISO. This is a packaging repo for an existing Artix install.
-- Not upstream. These PKGBUILDs pin upstream commits. Sources are modified in three
-  kinds of places, all in `prepare()`: the `libsystemd` → `libelogind` rename,
+- Not upstream code — these are downstream packaging PKGBUILDs that pin upstream
+  commits (github.com/cutefishos). Sources are modified in three kinds of places,
+  all in `prepare()`: the `libsystemd` → `libelogind` rename,
   `cutefish-core`'s session-log snippet, and the calendar's `calendar-libical4.patch`
   (see "Notes on the PKGBUILDs").
 - Not complete. See "Not included" below.
@@ -45,11 +46,17 @@ From the official Artix repositories, before building:
 
 - `seatd` is required by the compositor's `depends=()` even when elogind is the active
   seat manager.
+- `elogind` is required at runtime: the compositor and SDDM both need a seat manager.
+  Install `elogind`, `libelogind` and `elogind-dinit` (system repo) and enable the
+  dinit service; `/etc/dinit.d/sddm` depends on it.
 - `esettingsd` provides `timedate1`, `hostname1` and `locale1` so Cutefish Settings can
   change the time zone, device name and locale. Without it, those Settings changes are
   accepted but do not apply.
 - `lzfse` and `libghostty-vt` are built from this repo. `lzfse` is not in the Artix
   repos; `libghostty-vt` is required by `cutefish-terminal`.
+- Libraries each PKGBUILD declares (`libical`, Qt6, and so on) are resolved
+  automatically by `makepkg -s`; the list above covers build tooling and runtime
+  daemons `makepkg` cannot provide.
 
 Network access is needed during the build: `cutefish-toolkit` fetches Skia (about 1 GB)
 and `cutefish-framework` fetches PDFium in `prepare()`.
@@ -137,6 +144,8 @@ repos.
 The Cutefish Wayland session is installed as
 `/usr/share/wayland-sessions/cutefish-wayland.desktop` and is selected at the SDDM login
 screen. SDDM is used instead of `cutefish-dm`, which is not packaged here.
+The SDDM dinit service (`/etc/dinit.d/sddm`) depends on the elogind service, so
+elogind must be enabled (see Prerequisites) for the session to start.
 
 The session is launched through `/usr/bin/cutefish-wayland-session`, a wrapper that
 redirects the session tree's output to `~/.local/state/cutefish/session.log` (previous
@@ -172,8 +181,9 @@ Then set it in `/etc/sddm.conf`:
 
 ## Notes on the PKGBUILDs
 
-- Sources are pinned to upstream commits (`#commit=...`), and `pkgver()` stamps the
-  commit date. This keeps builds reproducible while upstream moves.
+- Sources are pinned to upstream commits (`#commit=...`), and `pkgver()` appends the
+  pinned commit's date to the upstream version (e.g. `1.0.20261130`). This keeps
+  builds reproducible while upstream moves.
 - Four packages apply the same source change in `prepare()`: `libsystemd` →
   `libelogind` in their CMake files (`cutefish-toolkit`, `cutefish-core`,
   `cutefish-settings` and `xdg-desktop-portal-cutefish`), because Artix has no systemd.
