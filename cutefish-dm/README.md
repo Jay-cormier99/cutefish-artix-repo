@@ -336,10 +336,9 @@ The session-script fix belongs in the cutefish-core PKGBUILD's prepare(), not in
 bash
 
 # in cutefish-core/PKGBUILD, prepare()
+# (after the existing cd "$_repo")
 sed -i 's|^export WAYLAND_DISPLAY=cutefish-0$|export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-0}"|' \
-  "$_repo/data/cutefish-wayland-session"
-
-(Check the actual path of the session script in the cutefish-core source; the installed path is /usr/bin/cutefish-wayland-session, but the source file may be data/cutefish-wayland-session or similar.)
+  session/cutefish-wayland-session
 The one-paragraph summary for the next reset
 
 After a VM reset, the port's packages may be present (if the snapshot includes them), but the cutefish-dm baseline is not: the binary, the greeter user, the PAM files, the dinit service, and the session-script socket fix all have to be recreated. The five steps above are the rebuild, and the Step 6 checks confirm it. The test is the password login at the cutefish-dm greeter from a TTY, with SDDM stopped. The socket fix makes two sessions for the same user coexist; without it, the second session fails on the cutefish-0 lock. The long-term fix is the PKGBUILD, which makes the baseline part of the pacman state and survives the reset.
