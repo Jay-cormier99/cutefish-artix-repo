@@ -343,3 +343,25 @@ sed -i 's|^export WAYLAND_DISPLAY=cutefish-0$|export WAYLAND_DISPLAY="cutefish-$
 The one-paragraph summary for the next reset
 
 After a VM reset, the port's packages may be present (if the snapshot includes them), but the cutefish-dm baseline is not: the binary, the greeter user, the PAM files, the dinit service, and the session-script socket fix all have to be recreated. The five steps above are the rebuild, and the Step 6 checks confirm it. The test is the password login at the cutefish-dm greeter from a TTY, with SDDM stopped. The socket fix makes two sessions for the same user coexist; without it, the second session fails on the cutefish-0 lock. The long-term fix is the PKGBUILD, which makes the baseline part of the pacman state and survives the reset.
+
+---
+
+## Verified: two sessions for the same user coexist
+
+The `cutefish-core` `prepare()` makes `WAYLAND_DISPLAY` session-unique
+(`export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-0}"`). With that fix,
+two Cutefish sessions for `kev` ran at the same time with separate sockets:
+
+    /usr/bin/cutefish-compositor --socket cutefish-1 ...   (SDDM session, tty8)
+    /usr/bin/cutefish-compositor --socket cutefish-7 ...   (cutefish-dm session, tty2)
+
+    /run/user/1000/cutefish-1       /run/user/1000/cutefish-7
+    /run/user/1000/cutefish-1.lock  /run/user/1000/cutefish-7.lock
+    /run/user/1000/cutefish-1-shell.control  /run/user/1000/cutefish-7-shell.control
+
+Both sessions were `active` in `loginctl`, with different session IDs (1 and 7)
+and different socket names. Before the fix, both wanted `cutefish-0`, and the
+second one failed with `unable to lock lockfile /run/user/1000/cutefish-0.lock`.
+
+The `cutefish-dm` session's `loginctl session-status` shows `Service: cutefish-dm`,
+`Desktop: Cutefish`, `Leader: <cutefish-dm-helper>`, `State: active`.
