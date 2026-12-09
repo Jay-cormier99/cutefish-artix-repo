@@ -4,3 +4,25 @@ src/
 *.pkg.tar.xz
 *.pkg.tar.gz
 calendar/
+# makepkg source clones and tarballs
+cutefish-calculator/calculator/
+cutefish-clock/clock/
+cutefish-compositor/cutefish-compositor/
+cutefish-computer-use/cutefish-computer-use/
+cutefish-core/cutefish-core/
+cutefish-disk-utility/disk-utility/
+cutefish-filemanager/filemanager/
+cutefish-framework/cutefish-framework/
+cutefish-icons/icons/
+cutefish-preview/preview/
+cutefish-qt-plugins/qt-plugins/
+cutefish-settings/settings/
+cutefish-system-monitor/system-monitor/
+cutefish-terminal/terminal/
+cutefish-text-editor/text-editor/
+cutefish-toolkit/cutefish-toolkit/
+cutefish-video-player/video-player/
+cutefish-wallpapers/wallpapers/
+libghostty-vt/ghostty/
+lzfse/lzfse-1.0.tar.gz
+xdg-desktop-portal-cutefish/xdg-desktop-portal-cutefish/

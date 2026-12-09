@@ -23,6 +23,8 @@ pkgver() {
 
 prepare() {
   cd "$_repo"
+  sed -i 's|^export WAYLAND_DISPLAY=cutefish-0$|export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-0}"|' \
+    session/cutefish-wayland-session
   # No libsystemd here; elogind provides sd-bus.
   for f in common session appruntime cutefish-services; do
     sed -i 's/IMPORTED_TARGET libsystemd)/IMPORTED_TARGET libelogind)/' "$f/CMakeLists.txt"
