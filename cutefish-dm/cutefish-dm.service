@@ -1,0 +1,5 @@
+type            = process
+command         = /usr/bin/cutefish-dm
+restart         = false
+log-type        = file
+logfile         = /var/log/cutefish-dm.log

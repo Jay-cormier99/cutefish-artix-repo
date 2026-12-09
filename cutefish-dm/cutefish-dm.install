@@ -1,0 +1,24 @@
+post_install() {
+  mkdir -p /var/log
+  if ! getent passwd cutefish-greeter >/dev/null; then
+    useradd --system --user-group \
+      --home-dir /var/lib/cutefish-greeter \
+      --create-home \
+      --shell /usr/bin/nologin \
+      cutefish-greeter
+  fi
+  echo "To switch from SDDM to cutefish-dm, from a TTY:"
+  echo "  sudo dinitctl stop sddm"
+  echo "  sudo dinitctl start cutefish-dm"
+  echo "Log in at the cutefish-dm greeter. If it works:"
+  echo "  sudo dinitctl disable sddm"
+  echo "  sudo dinitctl enable cutefish-dm"
+  echo ""
+  echo "Note: the session script /usr/bin/cutefish-wayland-session is owned by"
+  echo "cutefish-core and hardcodes WAYLAND_DISPLAY=cutefish-0. A cutefish-dm"
+  echo "session works alongside another Cutefish session for the same user only"
+  echo "if that line is made session-unique:"
+  echo "  export WAYLAND_DISPLAY=\"cutefish-\${XDG_SESSION_ID:-0}\""
+  echo "A cutefish-core reinstall overwrites the edit. The permanent fix belongs"
+  echo "in the cutefish-core PKGBUILD prepare() (see the baseline document)."
+}
