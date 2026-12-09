@@ -146,7 +146,8 @@ repos.
 
 The Cutefish Wayland session is installed as
 `/usr/share/wayland-sessions/cutefish-wayland.desktop` and is selected at the SDDM login
-screen. SDDM is used instead of `cutefish-dm`, which is not packaged here.
+screen. SDDM is the default; `cutefish-dm` is available as an
+optional alternative (see "Optional: cutefish-dm" below).
 The SDDM dinit service (`/etc/dinit.d/sddm`) depends on the elogind service, so
 elogind must be enabled (see Prerequisites) for the session to start.
 
@@ -174,9 +175,30 @@ Then set it in `/etc/sddm.conf`:
     [Theme]
     Current=cutefish-min
 
+## Optional: cutefish-dm
+
+`cutefish-dm` is the Cutefish display manager, packaged but not built by
+build-all.sh. It is an alternative to SDDM. To install:
+
+    cd cutefish-dm && makepkg -si
+
+To switch from SDDM, from a TTY (Ctrl+Alt+F3):
+
+    sudo dinitctl stop sddm
+    sudo dinitctl start cutefish-dm
+
+Log in at the cutefish-dm greeter. If it works:
+
+    sudo dinitctl disable sddm
+    sudo dinitctl enable cutefish-dm
+
+The `cutefish-core` package carries a session-unique `WAYLAND_DISPLAY` fix
+(`export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-0}"`). Without it, two
+Cutefish sessions for the same user collide on the `cutefish-0` socket. The
+full baseline for a fresh VM is in `cutefish-dm/README.md`.
+
 ## Not included
 
-- `cutefish-dm`: SDDM is used instead.
 - `cutefish-installer`, `packaging`, `plymouth-theme`: distribution infrastructure, out
   of scope for a packaging repo.
 - `cutefish-webkit`: WebKit/WPE port. Large build, no current component in this repo
