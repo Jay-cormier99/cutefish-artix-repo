@@ -21,4 +21,8 @@ post_install() {
   echo "  export WAYLAND_DISPLAY=\"cutefish-\${XDG_SESSION_ID:-0}\""
   echo "A cutefish-core reinstall overwrites the edit. The permanent fix belongs"
   echo "in the cutefish-core PKGBUILD prepare() (see the baseline document)."
+  echo ""
+  echo "The 'dinitctl enable cutefish-dm' line creates the boot.d symlink,"
+  echo "so cutefish-dm starts at boot and replaces SDDM as the display manager."
+  echo "Run the sequence from a TTY, not from inside the graphical session."
 }
