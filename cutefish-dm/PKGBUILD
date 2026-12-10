@@ -14,7 +14,7 @@ source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=204e49fd4cd
         cutefish-dm.pam
         cutefish-dm-greeter.pam)
 sha256sums=('SKIP'
-            'df83e34360366b66988425c2105e4071dcb7b87a465fe053148f23fea975b167'
+            'bfde4bbf8e1fec2a3cf0adba5b116f9ee35c7c26adb828f68041556180b53022'
             'd1d00018ee6d37e8f5fc942633a9ebbbdcac270e3a12c730ce0d5fda0137bdb7'
             'd1d00018ee6d37e8f5fc942633a9ebbbdcac270e3a12c730ce0d5fda0137bdb7')
 
