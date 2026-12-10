@@ -3,3 +3,6 @@ command         = /usr/bin/cutefish-dm
 restart         = false
 log-type        = file
 logfile         = /var/log/cutefish-dm.log
+before          = login.target
+waits-for       = elogind
+waits-for       = dbus
