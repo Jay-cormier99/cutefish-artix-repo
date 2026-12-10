@@ -364,3 +364,23 @@ second one failed with `unable to lock lockfile /run/user/1000/cutefish-0.lock`.
 
 The `cutefish-dm` session's `loginctl session-status` shows `Service: cutefish-dm`,
 `Desktop: Cutefish`, `Leader: <cutefish-dm-helper>`, `State: active`.
+
+---
+
+## Package updates and the cutefish-core fix
+
+The `cutefish-core` package in this repo carries the session-unique
+`WAYLAND_DISPLAY` fix in its `prepare()`:
+
+    export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-0}"
+
+The installed script is `/usr/bin/cutefish-wayland-session`. A `cutefish-core`
+rebuild or reinstall overwrites it. After a `cutefish-core` update or reinstall,
+check line 14:
+
+    grep -n 'WAYLAND_DISPLAY' /usr/bin/cutefish-wayland-session
+
+If it shows `cutefish-0`, the fix is gone; rebuild `cutefish-core` from this
+repo to restore it. The Artix repositories do not carry `cutefish-core`, so a
+`pacman -Syyu` does not touch it; the fix is only lost if the package is
+rebuilt from a source without the `prepare()` edit.
