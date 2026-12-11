@@ -169,9 +169,9 @@ If the session fails to start, check, in order:
 ## Optional: SDDM theme
 
 `sddm-theme-cutefish-min` is a self-contained Cutefish-style SDDM theme (Qt6, no FishUI
-dependency). It is not built by `build-all.sh`. To install, from the repository root:
+dependency). It is not built by `build-all.sh`. To install:
 
-    cd sddm-theme-cutefish-min && makepkg -si
+    cd ~/cutefish-artix-repo/sddm-theme-cutefish-min && makepkg -si
 
 Then set it in `/etc/sddm.conf`:
 
