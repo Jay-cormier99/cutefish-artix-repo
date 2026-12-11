@@ -52,6 +52,9 @@ From the official Artix repositories, before building:
 - `esettingsd` provides `timedate1`, `hostname1` and `locale1` so Cutefish Settings can
   change the time zone, device name and locale. Without it, those Settings changes are
   accepted but do not apply.
+- `sof-firmware` is needed for audio and the microphone on modern Intel/Realtek
+  laptops (ThinkPad T490 tested). It is not needed on every system; install it
+  if `aplay -l` shows no hardware or the microphone is missing.
 - If `blocaled` is installed (a stand-alone localed in the `world` repo),
   `build-all.sh` removes it: two localed implementations would compete for the
   `locale1` D-Bus service that `esettingsd` provides.
