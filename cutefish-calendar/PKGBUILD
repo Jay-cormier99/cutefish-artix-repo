@@ -20,7 +20,9 @@ pkgver() {
 
 prepare() {
   cd "$_repo"
-  patch -Np1 -i ../calendar-libical4.patch
+  if pkg-config --atleast-version=4.0 libical; then
+    patch -Np1 -i ../calendar-libical4.patch
+  fi
 }
 
 build() {
