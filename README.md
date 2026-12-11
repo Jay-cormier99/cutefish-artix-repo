@@ -239,8 +239,10 @@ include the U+202F narrow no-break space that `en_CA` emits before a.m./p.m. All
 under `en_US.UTF-8`. The calendar itself is correct; the test assertions assume a
 locale.
 
-To build and run the tests from a clone of the calendar sources:
+To build and run the tests:
 
+    git clone https://github.com/cutefishos/calendar
+    cd calendar
     cmake -S . -B build-test -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
     cmake --build build-test -j$(nproc)
     cd build-test
