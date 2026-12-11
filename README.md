@@ -183,7 +183,7 @@ Then set it in `/etc/sddm.conf`:
 `cutefish-dm` is the Cutefish display manager, packaged but not built by
 build-all.sh. It is an alternative to SDDM. To install:
 
-    cd cutefish-dm && makepkg -si
+    cd ~/cutefish-artix-repo/cutefish-dm && makepkg -si
 
 To switch from SDDM, from a TTY (Ctrl+Alt+F3):
 
