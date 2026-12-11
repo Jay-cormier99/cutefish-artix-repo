@@ -223,7 +223,7 @@ full baseline for a fresh VM is in `cutefish-dm/README.md`.
 - `cutefish-toolkit` builds with `!lto` because Skia is built with its own toolchain
   settings.
 - `cutefish-calendar` applies `calendar-libical4.patch` in `prepare()`: upstream targets
-  libical 3.x and Artix ships 4.0.8. The patch is in the package directory.
+  libical 3.x and Artix ships 4.0.x (4.0.8 when the patch was written, 4.0.9 when last tested). The patch is in the package directory.
 - `libghostty-vt` rewrites staged `/usr` paths during packaging; this does not touch
   upstream sources.
 - Skia and PDFium are fetched by upstream scripts in `prepare()`, not declared in
