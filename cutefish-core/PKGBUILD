@@ -23,7 +23,7 @@ pkgver() {
 
 prepare() {
   cd "$_repo"
-  sed -i 's|^export WAYLAND_DISPLAY=cutefish-0$|export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-0}"|' \
+  sed -i 's|^export WAYLAND_DISPLAY=cutefish-0$|export WAYLAND_DISPLAY="cutefish-${XDG_SESSION_ID:-$$}"|' \
     session/cutefish-wayland-session
   # No libsystemd here; elogind provides sd-bus.
   for f in common session appruntime cutefish-services; do
