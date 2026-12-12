@@ -18,7 +18,7 @@ post_install() {
   echo "cutefish-core and hardcodes WAYLAND_DISPLAY=cutefish-0. A cutefish-dm"
   echo "session works alongside another Cutefish session for the same user only"
   echo "if that line is made session-unique:"
-  echo "  export WAYLAND_DISPLAY=\"cutefish-\${XDG_SESSION_ID:-0}\""
+  echo "  export WAYLAND_DISPLAY=\"cutefish-\${XDG_SESSION_ID:-$$}\""
   echo "A cutefish-core reinstall overwrites the edit. The permanent fix belongs"
   echo "in the cutefish-core PKGBUILD prepare() (see the baseline document)."
   echo ""

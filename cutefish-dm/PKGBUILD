@@ -1,6 +1,6 @@
 pkgname=cutefish-dm
 _repo=cutefish-dm
-pkgver=1.0.20261206
+pkgver=1.0.20261210
 pkgrel=1
 pkgdesc='Cutefish display manager'
 arch=('x86_64')
@@ -9,7 +9,7 @@ license=('BSD-3-Clause')
 depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'libelogind' 'icu' 'libcap' 'pam')
 makedepends=('git' 'cmake' 'ninja')
 install=cutefish-dm.install
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=204e49fd4cd33770667acb04884b1ef851330fbb"
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=477d173"
         cutefish-dm.service
         cutefish-dm.pam
         cutefish-dm-greeter.pam)
