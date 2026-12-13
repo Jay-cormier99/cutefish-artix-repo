@@ -22,10 +22,11 @@ to Artix with dinit and elogind.
 
 ## What this is
 
-23 PKGBUILDs built by `build-all.sh` in dependency order, plus one optional SDDM theme
-(`sddm-theme-cutefish-min`) that is built separately — 24 PKGBUILDs in the repo in
-total. Every package built and installed cleanly on the hardware above, and the
-desktop ran at native resolution on both the internal panel and an external monitor.
+23 PKGBUILDs built by `build-all.sh` in dependency order, plus three optional ones built
+separately (`cutefish-dm`, `sddm-theme-cutefish-min` and `cutefish-plymouth-theme`):
+26 PKGBUILDs in the repo in total. The 23 built by `build-all.sh` built and installed
+cleanly on the hardware above, and the desktop ran at native resolution on both the
+internal panel and an external monitor.
 
 ## What this is not
 
@@ -200,9 +201,31 @@ The `cutefish-core` package carries a session-unique `WAYLAND_DISPLAY` fix
 Cutefish sessions for the same user collide on the `cutefish-0` socket. The
 full baseline for a fresh VM is in `cutefish-dm/README.md`.
 
+## Optional: boot themes
+
+`cutefish-plymouth-theme` packages upstream's Plymouth and GRUB themes. It is not built by
+`build-all.sh`, and installing it enables nothing. To install, from the repository root:
+
+```
+cd cutefish-plymouth-theme && makepkg -si
+```
+
+For GRUB, set `GRUB_THEME="/usr/share/grub/themes/cutefish/theme.txt"` in
+`/etc/default/grub` and run `sudo grub-mkconfig -o /boot/grub/grub.cfg`.
+
+The Plymouth splash is cosmetic and shows for about a second on a fast boot. To use it:
+
+1. Put `plymouth` after `kms` in `HOOKS` in `/etc/mkinitcpio.conf`.
+2. Add `splash` to `GRUB_CMDLINE_LINUX_DEFAULT` and run `grub-mkconfig` again.
+3. Run `sudo dinitctl enable plymouth-quit`.
+4. Run `sudo plymouth-set-default-theme -R cutefish-logo`.
+
+The splash was tested in a VM with `cutefish-dm` only. If you get a black screen, edit the
+kernel line at GRUB and replace `splash` with `plymouth.enable=0`.
+
 ## Not included
 
-- `cutefish-installer`, `packaging`, `plymouth-theme`: distribution infrastructure, out
+- `cutefish-installer`, `packaging`: distribution infrastructure, out
   of scope for a packaging repo.
 - `cutefish-webkit`: WebKit/WPE port. Large build, no current component in this repo
   depends on it.
