@@ -203,7 +203,7 @@ full baseline for a fresh VM is in `cutefish-dm/README.md`.
 
 ## Optional: boot themes
 
-`cutefish-plymouth-theme` packages upstream's Plymouth and GRUB themes. It is not built by
+`cutefish-plymouth-theme` packages upstream's Plymouth and GRUB themes, with the Artix logo on the splash. It is not built by
 `build-all.sh`, and installing it enables nothing. To install, from the repository root:
 
 ```

@@ -1,15 +1,19 @@
 pkgname=cutefish-plymouth-theme
 _repo=plymouth-theme
 pkgver=1.0.20261114
-pkgrel=1
+pkgrel=2
 pkgdesc='Cutefish boot splash and GRUB themes (nothing is enabled on install)'
 arch=('any')
 url="https://github.com/cutefishos/$_repo"
 license=('GPL-3.0-only')
 optdepends=('plymouth: boot splash' 'grub: boot menu theme')
-makedepends=('git')
+makedepends=('git' 'artix-icons' 'librsvg')
 source=("$_repo::git+$url.git#commit=d7f6543")
 sha256sums=('SKIP')
+
+prepare() {
+  rsvg-convert -w 200 -h 200 -a /usr/share/icons/artix/artixlinux-logo-only.svg -o "$_repo/cutefish-logo/logo.png"
+}
 
 package() {
   install -d "$pkgdir/usr/share/plymouth/themes" "$pkgdir/usr/share/grub/themes" "$pkgdir/etc/dinit.d"
