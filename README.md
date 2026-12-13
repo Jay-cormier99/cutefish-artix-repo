@@ -170,7 +170,7 @@ If the session fails to start, check, in order:
 ## Optional: SDDM theme
 
 `sddm-theme-cutefish-min` is a self-contained Cutefish-style SDDM theme (Qt6, no FishUI
-dependency). It is not built by `build-all.sh`. To install:
+dependency). It is not built by `build-all.sh`. To install (if you already have the repo, run `git pull` in it instead of cloning):
 
     cd ~/cutefish-artix-repo/sddm-theme-cutefish-min && makepkg -si
 
@@ -182,7 +182,7 @@ Then set it in `/etc/sddm.conf`:
 ## Optional: cutefish-dm
 
 `cutefish-dm` is the Cutefish display manager, packaged but not built by
-build-all.sh. It is an alternative to SDDM. To install:
+build-all.sh. It is an alternative to SDDM. To install (if you already have the repo, run `git pull` in it instead of cloning):
 
     cd ~/cutefish-artix-repo/cutefish-dm && makepkg -si
 
@@ -204,22 +204,22 @@ full baseline for a fresh VM is in `cutefish-dm/README.md`.
 ## Optional: boot themes
 
 `cutefish-plymouth-theme` packages upstream's Plymouth and GRUB themes, with the Artix logo on the splash. It is not built by
-`build-all.sh`, and installing it enables nothing. To install:
+`build-all.sh`, and installing it enables nothing. To install (if you already have the repo, run `git pull` in it instead of cloning):
 
 ```
 git clone https://github.com/Jay-cormier99/cutefish-artix-repo
 cd cutefish-artix-repo/cutefish-plymouth-theme && makepkg -si
 ```
 
-For GRUB, set `GRUB_THEME="/usr/share/grub/themes/cutefish/theme.txt"` in
-`/etc/default/grub` and run `sudo grub-mkconfig -o /boot/grub/grub.cfg`.
+Then, in the same folder, turn on the GRUB theme and the boot splash:
 
-The Plymouth splash is cosmetic and shows for about a second on a fast boot. To use it:
+```
+sh enable.sh
+sudo reboot
+```
 
-1. Run `sudo pacman -S --needed plymouth`, then put `plymouth` after `kms` in `HOOKS` in `/etc/mkinitcpio.conf`.
-2. Add `splash` to `GRUB_CMDLINE_LINUX_DEFAULT` and run `grub-mkconfig` again.
-3. Run `sudo dinitctl enable plymouth-quit`.
-4. Run `sudo plymouth-set-default-theme -R cutefish-logo`.
+The script edits `/etc/mkinitcpio.conf` and `/etc/default/grub`, keeping `.bak` copies. The splash
+shows for about a second on a fast boot.
 
 The splash was tested in a VM with `cutefish-dm` only. If you get a black screen, edit the
 kernel line at GRUB and replace `splash` with `plymouth.enable=0`.
