@@ -204,10 +204,11 @@ full baseline for a fresh VM is in `cutefish-dm/README.md`.
 ## Optional: boot themes
 
 `cutefish-plymouth-theme` packages upstream's Plymouth and GRUB themes, with the Artix logo on the splash. It is not built by
-`build-all.sh`, and installing it enables nothing. To install, from the repository root:
+`build-all.sh`, and installing it enables nothing. To install:
 
 ```
-cd cutefish-plymouth-theme && makepkg -si
+git clone https://github.com/Jay-cormier99/cutefish-artix-repo
+cd cutefish-artix-repo/cutefish-plymouth-theme && makepkg -si
 ```
 
 For GRUB, set `GRUB_THEME="/usr/share/grub/themes/cutefish/theme.txt"` in
@@ -215,7 +216,7 @@ For GRUB, set `GRUB_THEME="/usr/share/grub/themes/cutefish/theme.txt"` in
 
 The Plymouth splash is cosmetic and shows for about a second on a fast boot. To use it:
 
-1. Put `plymouth` after `kms` in `HOOKS` in `/etc/mkinitcpio.conf`.
+1. Run `sudo pacman -S --needed plymouth`, then put `plymouth` after `kms` in `HOOKS` in `/etc/mkinitcpio.conf`.
 2. Add `splash` to `GRUB_CMDLINE_LINUX_DEFAULT` and run `grub-mkconfig` again.
 3. Run `sudo dinitctl enable plymouth-quit`.
 4. Run `sudo plymouth-set-default-theme -R cutefish-logo`.
