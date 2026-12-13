@@ -222,7 +222,7 @@ sudo reboot
 The script edits `/etc/mkinitcpio.conf` and `/etc/default/grub`, keeping `.bak` copies. The splash
 shows for about a second on a fast boot.
 
-The splash was tested in a VM with `cutefish-dm` only. If you get a black screen, edit the
+Tested with `cutefish-dm` in a VM and on bare metal (ThinkPad T14 Gen 2, HP ProDesk mini). If you get a black screen, edit the
 kernel line at GRUB and replace `splash` with `plymouth.enable=0`.
 
 ## Not included
