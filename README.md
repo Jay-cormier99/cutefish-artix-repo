@@ -204,10 +204,11 @@ full baseline for a fresh VM is in `cutefish-dm/README.md`.
 ## Optional: boot themes
 
 `cutefish-plymouth-theme` packages upstream's Plymouth and GRUB themes, with the Artix logo on the splash. It is not built by
-`build-all.sh`, and installing it enables nothing. To install (if you already have the repo, run `git pull` in it instead of cloning):
+`build-all.sh`, and installing it enables nothing. To install:
 
 ```
-git clone https://github.com/Jay-cormier99/cutefish-artix-repo
+[ -d cutefish-artix-repo ] || git clone https://github.com/Jay-cormier99/cutefish-artix-repo
+git -C cutefish-artix-repo pull
 cd cutefish-artix-repo/cutefish-plymouth-theme && makepkg -si
 ```
 
