@@ -1,6 +1,6 @@
 pkgname=cutefish-settings
 _repo=settings
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish settings application'
 arch=('x86_64')
@@ -11,10 +11,10 @@ license=('BSD-3-Clause')
 # Runtime libraries: the NEEDED entries of the installed files, mapped to their
 # packages with pacman -Qqo (esettingsd and polkit are added by hand: time zone and device name need
 # org.freedesktop.timedate1 and hostname1, and the date/time and device name rules need polkit).
-depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'expat' 'fontconfig' 'libpipewire' 'libxcrypt' 'libxcursor' 'libxkbcommon' 'esettingsd' 'polkit')
+depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'expat' 'fontconfig' 'libpipewire' 'libxcrypt' 'libxcursor' 'libxkbcommon' 'esettingsd' 'polkit' 'libelogind')
 makedepends=('git' 'cmake' 'ninja')
 optdepends=('networkmanager: network settings' 'bluez: Bluetooth settings' 'power-profiles-daemon: power profiles' 'upower: battery status' 'fprintd: fingerprint login (not verified here)')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=e0ce505")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=a3328b8")
 sha256sums=('SKIP')
 
 pkgver() {
