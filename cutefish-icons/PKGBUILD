@@ -1,6 +1,6 @@
 pkgname=cutefish-icons
 _repo=icons
-pkgver=1.0.20261120   # replaced by pkgver() below
+pkgver=1.0.20261207   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish icon theme'
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('GPL-3.0-only')
 # packages with pacman -Qqo.
 depends=()
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=79e9253")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=e8cd78d")
 sha256sums=('SKIP')
 
 pkgver() {
