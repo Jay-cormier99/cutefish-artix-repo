@@ -1,6 +1,6 @@
 pkgname=cutefish-text-editor
 _repo=text-editor
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish text editor'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('BSD-3-Clause')
 # packages with pacman -Qqo.
 depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'icu' 'pcre2')
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=82f8b81")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=485a615")
 sha256sums=('SKIP')
 
 pkgver() {
