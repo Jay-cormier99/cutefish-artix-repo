@@ -1,6 +1,6 @@
 pkgname=cutefish-system-monitor
 _repo=system-monitor
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish system monitor'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('BSD-3-Clause')
 # packages with pacman -Qqo.
 depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'icu')
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=c7a537f")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=5088a8b")
 sha256sums=('SKIP')
 
 pkgver() {
