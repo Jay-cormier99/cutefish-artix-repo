@@ -1,6 +1,6 @@
 pkgname=cutefish-disk-utility
 _repo=disk-utility
-pkgver=1.0.20261203   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Disk utility for the Cutefish desktop'
 arch=('x86_64')
@@ -16,7 +16,7 @@ optdepends=(
   'xfsprogs: format XFS'
 )
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=d0f7bfe")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=f356130")
 sha256sums=('SKIP')
 
 pkgver() {
