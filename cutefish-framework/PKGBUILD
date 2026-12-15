@@ -1,5 +1,5 @@
 pkgname=cutefish-framework
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish framework libraries: system service clients, file access and PDF (with PDFium)'
 arch=('x86_64')
@@ -17,7 +17,7 @@ depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'abseil-cpp' 'fontconfi
 # clang and python are carried over from the toolkit and were not confirmed here.
 makedepends=('git' 'cmake' 'ninja' 'clang' 'python')
 options=('!lto')
-source=("git+https://github.com/cutefishos/cutefish-framework.git#commit=c738f9b")
+source=("git+https://github.com/cutefishos/cutefish-framework.git#commit=a05d32d")
 sha256sums=('SKIP')
 
 pkgver() {
