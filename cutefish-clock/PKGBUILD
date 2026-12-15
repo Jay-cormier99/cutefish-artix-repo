@@ -1,6 +1,6 @@
 pkgname=cutefish-clock
 _repo=clock
-pkgver=1.0.20261205   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Clock, alarms, stopwatch and timers for the Cutefish desktop'
 arch=('x86_64')
@@ -8,7 +8,7 @@ url="https://github.com/cutefishos/$_repo"
 license=('BSD-3-Clause')
 depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'icu' 'libpipewire' 'libelogind')
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=2cf21a0")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=4967f5c")
 sha256sums=('SKIP')
 
 pkgver() {
