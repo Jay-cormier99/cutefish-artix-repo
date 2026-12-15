@@ -1,6 +1,6 @@
 pkgname=cutefish-core
 _repo=cutefish-core
-pkgver=1.0.20261130   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish session, application runtime, system services and polkit agent'
 arch=('x86_64')
@@ -13,7 +13,7 @@ license=('BSD-3-Clause')
 # polkit agent needs polkit; they do not show up as linked libraries).
 depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'fontconfig' 'libelogind' 'libpipewire' 'libdrm' 'libva' 'mesa' 'wayland' 'ffmpeg' 'dbus' 'polkit')
 makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=77e8490")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=01afce8")
 sha256sums=('SKIP')
 
 pkgver() {
