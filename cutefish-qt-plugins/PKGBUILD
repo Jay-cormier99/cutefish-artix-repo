@@ -1,6 +1,6 @@
 pkgname=cutefish-qt-plugins
 _repo=qt-plugins
-pkgver=1.0.20261101   # replaced by pkgver() below
+pkgver=1.0.20261210   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish Qt platform theme, scrolling plugins and image format plugins'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('BSD-3-Clause')
 # packages with pacman -Qqo.
 depends=('glibc' 'libgcc' 'libstdc++' 'libglvnd' 'libxkbcommon' 'wayland' 'qt6-base' 'qt6-declarative' 'cairo' 'gdk-pixbuf2' 'glib2' 'libheif' 'libjxl' 'librsvg')
 makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=8d79992")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=cd204c6")
 sha256sums=('SKIP')
 
 pkgver() {
