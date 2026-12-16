@@ -1,6 +1,6 @@
 pkgname=cutefish-preview
 _repo=preview
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish image viewer'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('BSD-3-Clause')
 # packages with pacman -Qqo.
 depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'libpng')
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=4973417")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=7146fec")
 sha256sums=('SKIP')
 
 pkgver() {
