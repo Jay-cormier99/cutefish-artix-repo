@@ -1,6 +1,6 @@
 pkgname=cutefish-video-player
 _repo=video-player
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish video player, built on libmpv'
 arch=('x86_64')
@@ -12,7 +12,7 @@ license=('BSD-3-Clause')
 # packages with pacman -Qqo (mpv is added by hand: the player loads libmpv.so at run time, so it is not a linked library).
 depends=('cutefish-toolkit' 'glibc' 'libgcc' 'libstdc++' 'icu' 'mpv')
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=b31015e")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=31db0c3")
 sha256sums=('SKIP')
 
 pkgver() {
