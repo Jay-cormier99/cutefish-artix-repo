@@ -1,6 +1,6 @@
 pkgname=cutefish-filemanager
 _repo=filemanager
-pkgver=1.0.20261129   # replaced by pkgver() below
+pkgver=1.0.20261214   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish file manager, mount daemon and file operations daemon'
 arch=('x86_64')
@@ -13,7 +13,7 @@ license=('BSD-3-Clause')
 depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'bzip2' 'fuse3' 'libarchive' 'lzfse' 'libmtp' 'libssh' 'libudev' 'libzip' 'smbclient' 'xz' 'zlib')
 makedepends=('git' 'cmake' 'ninja')
 optdepends=('udisks2: mount and unmount drives (listed in the Debian image; not verified here)')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=36a6b30")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=cbbbbb9")
 sha256sums=('SKIP')
 
 pkgver() {
