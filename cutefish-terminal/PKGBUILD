@@ -1,6 +1,6 @@
 pkgname=cutefish-terminal
 _repo=terminal
-pkgver=1.0.20261130   # replaced by pkgver() below
+pkgver=1.0.20261213   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish terminal, built on libghostty-vt'
 arch=('x86_64')
@@ -11,7 +11,7 @@ license=('MIT')
 # packages with pacman -Qqo.
 depends=('cutefish-toolkit' 'libghostty-vt' 'glibc' 'libgcc' 'libstdc++' 'libxkbcommon' 'pcre2')
 makedepends=('git' 'cmake' 'ninja')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=58a2ab6")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=86a9cc8")
 sha256sums=('SKIP')
 
 pkgver() {
