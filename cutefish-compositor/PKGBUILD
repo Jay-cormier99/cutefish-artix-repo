@@ -1,6 +1,6 @@
 pkgname=cutefish-compositor
 _repo=cutefish-compositor
-pkgver=1.0.20261213   # replaced by pkgver() below
+pkgver=1.0.20261216   # replaced by pkgver() below
 pkgrel=1
 pkgdesc='Cutefish Wayland compositor, lock screen helper and screenshot tool'
 arch=('x86_64')
@@ -15,7 +15,7 @@ license=('BSD-3-Clause' 'custom')
 depends=('cutefish-toolkit' 'cutefish-framework' 'glibc' 'libgcc' 'libstdc++' 'icu' 'fontconfig' 'freetype2' 'harfbuzz' 'libdrm' 'libglvnd' 'libinput' 'libpipewire' 'libudev' 'libxcb' 'libxkbcommon' 'mesa' 'pam' 'seatd' 'wayland')
 makedepends=('git' 'cmake' 'ninja' 'wayland-protocols')
 optdepends=('xorg-xwayland: run X11 applications (started on demand by the compositor)')
-source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=9200739")
+source=("$_repo::git+https://github.com/cutefishos/$_repo.git#commit=7ca4003")
 sha256sums=('SKIP')
 
 pkgver() {
